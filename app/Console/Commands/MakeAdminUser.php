@@ -1,9 +1,11 @@
+
 <?php
 
 namespace App\Console\Commands;
 
 use App\Models\User;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use function Laravel\Prompts\password;
 use function Laravel\Prompts\select;
@@ -30,13 +32,11 @@ class MakeAdminUser extends Command
         $email = text('E-mailadres:');
         $password = password('Wachtwoord:');
 
-        // Pas de opties aan naar de ID's en namen uit jouw roles-tabel
+        $roles = DB::table('roles')->pluck('name', 'id')->toArray();
+
         $roleId = select(
             label: 'Welke rol?',
-            options: [
-                1 => 'Admin',
-                2 => 'Gebruiker',
-            ]
+            options: $roles
         );
 
         User::create([
