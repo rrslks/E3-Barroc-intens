@@ -3,23 +3,29 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // 1. Eerst de rollen, want users hebben een role_id nodig
+        $this->call(RoleSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // 2. Eén testgebruiker per rol (wachtwoord: "password")
+        $roles = DB::table('roles')->pluck('id', 'name');
+
+        foreach ($roles as $name => $id) {
+            User::factory()->create([
+                'name' => $name,
+                'email' => strtolower($name) . '@example.com',
+                'role_id' => $id,
+            ]);
+        }
+
+        $this->call(CompanySeeder::class);
+        $this->call(MaintenanceRequestSeeder::class);
+
     }
 }
