@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/usr/bin/php8.5",
+                "/home/wouter/E3-Barroc-intens/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
