@@ -1,3 +1,4 @@
+
 <?php
 
 namespace App\Console\Commands;
@@ -12,18 +13,24 @@ use function Laravel\Prompts\text;
 
 class MakeAdminUser extends Command
 {
-
+    /**
+     * De naam en signature van het console commando.
+     */
     protected $signature = 'app:make-admin-user';
 
-
+    /**
+     * De beschrijving van het console commando.
+     */
     protected $description = 'Maak een nieuwe gebruiker aan met een rol';
 
+    /**
+     * Voer het console commando uit.
+     */
     public function handle(): void
     {
         $name = text('Naam:');
         $email = text('E-mailadres:');
         $password = password('Wachtwoord:');
-
 
         $roles = DB::table('roles')->pluck('name', 'id')->toArray();
 
